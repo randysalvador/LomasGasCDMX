@@ -1,7 +1,7 @@
 import CallButtons from './components/CallButtons'
 import ThemeToggle from './components/ThemeToggle'
 import { FlameIcon } from './components/Icons'
-import { BUSINESS, telHref } from './config'
+import { BUSINESS, tel2Href, telHref } from './config'
 import { useTheme } from './useTheme'
 
 const BENEFITS = [
@@ -12,7 +12,7 @@ const BENEFITS = [
 
 const STEPS = [
   { n: 1, title: 'Llámanos o escríbenos', text: 'Por teléfono o WhatsApp, como prefieras.' },
-  { n: 2, title: 'Dinos tu dirección', text: 'Y cuánto gas necesitas: cilindro o estacionario.' },
+  { n: 2, title: 'Dinos tu dirección', text: 'Y cuántos litros necesitas para tu tanque estacionario.' },
   { n: 3, title: 'Recibe tu gas', text: 'Pagas al recibir con efectivo, tarjeta o transferencia.' },
 ]
 
@@ -47,13 +47,16 @@ export default function App() {
           <div className="container hero-inner">
             <p className="eyebrow">Servicio a domicilio · {BUSINESS.city}</p>
             <h1>
-              Gas LP a domicilio, <span className="accent">rápido, seguro y confiable</span>
+              Gas LP estacionario a domicilio, <span className="accent">rápido, seguro y confiable</span>
             </h1>
             <p className="lead">
-              Pide tu gas LP sin salir de casa. Cilindros y tanque estacionario. Llámanos o
-              mándanos WhatsApp y te atendemos al momento.
+              Llenamos tu tanque estacionario sin que salgas de casa. Llámanos o mándanos
+              WhatsApp y te atendemos al momento.
             </p>
             <CallButtons />
+            <p className="alt-phone">
+              También puedes llamar al <a href={tel2Href}>{BUSINESS.phone2Display}</a>
+            </p>
             <ul className="hero-pay" aria-label="Formas de pago">
               {PAYMENTS.map((p) => (
                 <li key={p.label}><span aria-hidden="true">{p.icon}</span> {p.label}</li>
@@ -123,7 +126,8 @@ export default function App() {
             <strong>{BUSINESS.name}</strong> · {BUSINESS.tagline}
           </p>
           <p>
-            Tel. y WhatsApp: <a href={telHref}>{BUSINESS.phoneDisplay}</a> ·{' '}
+            Tel. y WhatsApp: <a href={telHref}>{BUSINESS.phoneDisplay}</a> · Tel.:{' '}
+            <a href={tel2Href}>{BUSINESS.phone2Display}</a> ·{' '}
             <a href={BUSINESS.facebookUrl} target="_blank" rel="noopener noreferrer">Facebook: Lomas Gas</a>
           </p>
           <p className="small">© {YEAR} {BUSINESS.name}. Todos los derechos reservados.</p>
