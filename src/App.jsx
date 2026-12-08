@@ -7,7 +7,7 @@ import { useTheme } from './useTheme'
 const BENEFITS = [
   { icon: '⚡', title: 'Rápido', text: 'Llegamos a tu domicilio en el menor tiempo posible.' },
   { icon: '🛡️', title: 'Seguro', text: 'Personal capacitado y equipo en regla para tu tranquilidad.' },
-  { icon: '🤝', title: 'Confiable', text: 'Litros completos y atención amable en cada pedido.' },
+  { icon: '🤝', title: 'Confiable', text: 'Facturamos tu servicio y te atendemos con amabilidad en cada pedido.' },
 ]
 
 const STEPS = [
@@ -108,6 +108,7 @@ export default function App() {
                 </div>
               ))}
             </div>
+            <p className="pay-note">Si lo necesitas, te facturamos tu servicio.</p>
           </div>
         </section>
 

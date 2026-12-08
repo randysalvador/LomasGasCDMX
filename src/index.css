@@ -172,3 +172,5 @@ p { margin: 0 0 1em; }
 
 .alt-phone { margin: 1rem 0 0; color: var(--muted); font-weight: 600; }
 .alt-phone a { font-weight: 800; text-decoration: none; white-space: nowrap; }
+
+.pay-note { text-align: center; margin: 1.25rem 0 0; color: var(--muted); font-weight: 600; }
