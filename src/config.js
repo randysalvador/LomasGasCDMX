@@ -12,6 +12,9 @@ export const BUSINESS = {
   whatsappMessage: 'Hola Lomas Gas, quiero pedir gas LP estacionario a domicilio.',
   facebookUrl: 'https://www.facebook.com/search/top?q=Lomas%20Gas',
   city: 'Ciudad de México',
+  email: 'lomasgas.com@gmail.com',
+  // Alcaldías donde damos servicio. Agrega más aquí cuando crezca la zona.
+  serviceAreas: ['Tlalpan', 'Coyoacán'],
 }
 
 export const telHref = `tel:${BUSINESS.phoneE164}`

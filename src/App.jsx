@@ -45,7 +45,7 @@ export default function App() {
       <main id="inicio">
         <section className="hero">
           <div className="container hero-inner">
-            <p className="eyebrow">Servicio a domicilio · {BUSINESS.city}</p>
+            <p className="eyebrow">Servicio a domicilio · {BUSINESS.serviceAreas.join(' y ')}, {BUSINESS.city}</p>
             <h1>
               Gas LP estacionario a domicilio, <span className="accent">rápido, seguro y confiable</span>
             </h1>
@@ -112,6 +112,18 @@ export default function App() {
           </div>
         </section>
 
+        <section className="section alt" id="zonas">
+          <div className="container">
+            <h2>Zonas de servicio</h2>
+            <p className="zones-lead">Por ahora llevamos gas a domicilio en estas alcaldías:</p>
+            <ul className="zones">
+              {BUSINESS.serviceAreas.map((z) => (
+                <li key={z} className="zone"><span aria-hidden="true">📍</span> {z}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
         <section className="section final-cta">
           <div className="container">
             <h2>¿Se te acabó el gas?</h2>
@@ -130,6 +142,10 @@ export default function App() {
             Tel. y WhatsApp: <a href={telHref}>{BUSINESS.phoneDisplay}</a> · Tel.:{' '}
             <a href={tel2Href}>{BUSINESS.phone2Display}</a> ·{' '}
             <a href={BUSINESS.facebookUrl} target="_blank" rel="noopener noreferrer">Facebook: Lomas Gas</a>
+          </p>
+          <p>
+            Correo: <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a> · Zonas:{' '}
+            {BUSINESS.serviceAreas.join(' y ')}
           </p>
           <p className="small">© {YEAR} {BUSINESS.name}. Todos los derechos reservados.</p>
         </div>
