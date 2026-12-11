@@ -2,6 +2,7 @@ import CallButtons from './components/CallButtons'
 import ThemeToggle from './components/ThemeToggle'
 import { FlameIcon } from './components/Icons'
 import { BUSINESS, tel2Href, telHref } from './config'
+import { trackClick } from './tracking'
 import { useTheme } from './useTheme'
 
 const BENEFITS = [
@@ -36,7 +37,7 @@ export default function App() {
             <span className="brand-name">Lomas <strong>Gas</strong></span>
           </a>
           <div className="topbar-actions">
-            <a className="topbar-phone" href={telHref}>{BUSINESS.phoneDisplay}</a>
+            <a className="topbar-phone" href={telHref} onClick={() => trackClick('call')}>{BUSINESS.phoneDisplay}</a>
             <ThemeToggle mode={mode} setMode={setMode} />
           </div>
         </div>
@@ -45,7 +46,7 @@ export default function App() {
       <main id="inicio">
         <section className="hero">
           <div className="container hero-inner">
-            <p className="eyebrow">Servicio a domicilio · {BUSINESS.city}</p>
+            <p className="eyebrow">Servicio a domicilio · {BUSINESS.serviceAreas.join(' y ')}, {BUSINESS.city}</p>
             <h1>
               Gas LP estacionario a domicilio, <span className="accent">rápido, seguro y confiable</span>
             </h1>
@@ -55,7 +56,7 @@ export default function App() {
             </p>
             <CallButtons />
             <p className="alt-phone">
-              También puedes llamar al <a href={tel2Href}>{BUSINESS.phone2Display}</a>
+              También puedes llamar al <a href={tel2Href} onClick={() => trackClick('call')}>{BUSINESS.phone2Display}</a>
             </p>
             <ul className="hero-pay" aria-label="Formas de pago">
               {PAYMENTS.map((p) => (
@@ -112,6 +113,18 @@ export default function App() {
           </div>
         </section>
 
+        <section className="section alt" id="zonas">
+          <div className="container">
+            <h2>Zonas de servicio</h2>
+            <p className="zones-lead">Por ahora llevamos gas a domicilio en estas alcaldías:</p>
+            <ul className="zones">
+              {BUSINESS.serviceAreas.map((z) => (
+                <li key={z} className="zone"><span aria-hidden="true">📍</span> {z}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
         <section className="section final-cta">
           <div className="container">
             <h2>¿Se te acabó el gas?</h2>
@@ -130,6 +143,10 @@ export default function App() {
             Tel. y WhatsApp: <a href={telHref}>{BUSINESS.phoneDisplay}</a> · Tel.:{' '}
             <a href={tel2Href}>{BUSINESS.phone2Display}</a> ·{' '}
             <a href={BUSINESS.facebookUrl} target="_blank" rel="noopener noreferrer">Facebook: Lomas Gas</a>
+          </p>
+          <p>
+            Correo: <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a> · Zonas:{' '}
+            {BUSINESS.serviceAreas.join(' y ')}
           </p>
           <p className="small">© {YEAR} {BUSINESS.name}. Todos los derechos reservados.</p>
         </div>

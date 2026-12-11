@@ -1,8 +1,9 @@
-// Conversiones de Google Ads. Llena las etiquetas cuando tengas la cuenta:
-// ID de Ads en index.html (AW-XXXXXXXXX) y aquí la etiqueta de cada conversión.
+// Conversiones de Google Ads (cuenta 200-648-7452). La etiqueta de Google está
+// en index.html. Llamar y WhatsApp cuentan como la conversión "Contacto".
+const CONTACTO = 'AW-18628315787/kLaaCKbf8skdEIuV1rJF'
 const CONVERSIONS = {
-  call: '', // p. ej. 'AW-XXXXXXXXX/abcDEF123'
-  whatsapp: '',
+  call: CONTACTO,
+  whatsapp: CONTACTO,
 }
 
 export function trackClick(kind) {
