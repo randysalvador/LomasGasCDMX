@@ -2,6 +2,7 @@ import CallButtons from './components/CallButtons'
 import ThemeToggle from './components/ThemeToggle'
 import { FlameIcon } from './components/Icons'
 import { BUSINESS, tel2Href, telHref } from './config'
+import { trackClick } from './tracking'
 import { useTheme } from './useTheme'
 
 const BENEFITS = [
@@ -36,7 +37,7 @@ export default function App() {
             <span className="brand-name">Lomas <strong>Gas</strong></span>
           </a>
           <div className="topbar-actions">
-            <a className="topbar-phone" href={telHref}>{BUSINESS.phoneDisplay}</a>
+            <a className="topbar-phone" href={telHref} onClick={() => trackClick('call')}>{BUSINESS.phoneDisplay}</a>
             <ThemeToggle mode={mode} setMode={setMode} />
           </div>
         </div>
@@ -55,7 +56,7 @@ export default function App() {
             </p>
             <CallButtons />
             <p className="alt-phone">
-              También puedes llamar al <a href={tel2Href}>{BUSINESS.phone2Display}</a>
+              También puedes llamar al <a href={tel2Href} onClick={() => trackClick('call')}>{BUSINESS.phone2Display}</a>
             </p>
             <ul className="hero-pay" aria-label="Formas de pago">
               {PAYMENTS.map((p) => (
