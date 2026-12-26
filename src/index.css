@@ -1,7 +1,6 @@
 :root {
   --brand: #f26a1b;
   --brand-strong: #d9530a;
-  --brand-ink: #ffffff;
   --wa: #25d366;
   --wa-strong: #1da851;
   --radius: 16px;
@@ -20,6 +19,7 @@
   --border: #ece4dc;
   --hero-from: #fff1e6;
   --hero-to: #ffffff;
+  --logo: #0b1f73;
   color-scheme: light;
 }
 
@@ -32,6 +32,7 @@
   --border: #2f2b28;
   --hero-from: #2a1b10;
   --hero-to: #121110;
+  --logo: #ffffff;
   color-scheme: dark;
 }
 
@@ -57,12 +58,9 @@ p { margin: 0 0 1em; }
   border-bottom: 1px solid var(--border);
 }
 .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 64px; }
-.brand { display: flex; align-items: center; gap: 0.5rem; color: var(--text); text-decoration: none; font-size: 1.25rem; }
-.brand-mark {
-  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px;
-  background: var(--brand); color: var(--brand-ink);
-}
-.brand-name strong { color: var(--brand); }
+.brand { display: flex; align-items: center; min-width: 0; }
+.logo { display: block; width: 174px; max-width: 100%; height: auto; color: var(--logo); }
+.logo-footer { width: 240px; margin: 0 auto 1rem; }
 .topbar-actions { display: flex; align-items: center; gap: 0.75rem; }
 .topbar-phone { font-weight: 700; text-decoration: none; display: none; }
 
@@ -161,6 +159,7 @@ p { margin: 0 0 1em; }
 @media (min-width: 720px) {
   .grid-3 { grid-template-columns: repeat(3, 1fr); }
   .topbar-phone { display: inline; }
+  .brand .logo { width: 200px; }
   .mobile-bar { display: none; }
   .footer { padding-bottom: 2rem; }
   .hero { padding: 5rem 0 4.5rem; }

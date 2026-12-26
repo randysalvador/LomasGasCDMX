@@ -29,9 +29,3 @@ export const AutoIcon = () => (
     <path d="M8 20h8M12 16v4" />
   </svg>
 )
-
-export const FlameIcon = () => (
-  <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="currentColor">
-    <path d="M12 2s5 4.6 5 10a5 5 0 0 1-10 0c0-2.2 1.2-4 2-5 0 2 1 3 2 3 0-3 1-6 1-8z" />
-  </svg>
-)
