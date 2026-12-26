@@ -1,6 +1,6 @@
 import CallButtons from './components/CallButtons'
 import ThemeToggle from './components/ThemeToggle'
-import { FlameIcon } from './components/Icons'
+import Logo from './components/Logo'
 import { BUSINESS, tel2Href, telHref, zonesText } from './config'
 import { trackClick } from './tracking'
 import { useTheme } from './useTheme'
@@ -33,8 +33,7 @@ export default function App() {
       <header className="topbar">
         <div className="container topbar-inner">
           <a href="#inicio" className="brand" aria-label={BUSINESS.name}>
-            <span className="brand-mark"><FlameIcon /></span>
-            <span className="brand-name">Lomas <strong>Gas</strong></span>
+            <Logo />
           </a>
           <div className="topbar-actions">
             <a className="topbar-phone" href={telHref} onClick={() => trackClick('call')}>{BUSINESS.phoneDisplay}</a>
@@ -136,6 +135,7 @@ export default function App() {
 
       <footer className="footer">
         <div className="container footer-inner">
+          <Logo className="logo logo-footer" />
           <p>
             <strong>{BUSINESS.name}</strong> · {BUSINESS.tagline}
           </p>
